@@ -1,0 +1,45 @@
+﻿@model TaskTracker.Models.TaskItem
+<h1>Create Task</h1>
+<form asp-action="Create" method="post">
+	<table>
+		<tr>
+			<td><label asp-for="Title"></label></td>
+			<td><input asp-for="Title" /></td>
+		</tr>
+		<tr>
+			<td><label asp-for="Description"></label></td>
+			<td><input asp-for="Description" /></td>
+		</tr>
+		<tr>
+			<td><label asp-for="DueDate"></label></td>
+			<td><input asp-for="DueDate" type="date" /></td>
+		</tr>
+		<tr>
+			<td><label asp-for="IsCompleted"></label></td>
+			<td><input asp-for="IsCompleted" type="checkbox" /></td>
+		</tr>
+		<tr>
+			<td><label asp-for="CategoryId"></label></td>
+			<td>
+				<select asp-for="CategoryId" asp-items="ViewBag.CategoryList">
+					<option value="">-- Select Category --</option>
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<td><label asp-for="Priority" asp-items="ViewBag.PriorityList"></label></td>
+			<td>
+				<select asp-for="Priority">
+					<option value="">-- Select Priority --</option>
+					<option value="Low">Low</option>
+					<option value="Medium">Medium</option>
+					<option value="High">High</option>
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<td></td>
+			<td><button type="submit">Submit</button></td>
+		</tr>
+	</table>
+</form>

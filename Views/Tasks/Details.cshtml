@@ -1,0 +1,31 @@
+﻿@model TaskTracker.Models.TaskItem
+<h1>Task Details</h1>
+<table border="1" cellpadding="8">
+	<tr>
+		<th>Id</th>
+		<td>@Model.Id</td>
+	</tr>
+	<tr>
+		<th>Title</th>
+		<td>@Model.Title</td>
+	</tr>
+	<tr>
+		<th>Description</th>
+		<th>@Model.Description</th>
+	</tr>
+	<tr>
+		<th>Category</th>
+		<th>@Model.Category?.Name</th>
+	</tr>
+	<tr>
+		<th>Due Date</th>
+		<th>@Model.DueDate</th>
+	</tr>
+	<tr>Priority</tr>
+	<tr>@Model.Priority</tr>
+	<tr>
+		<th>Status</th>
+		<td>@(Model.IsCompleted ? "Completed" : "Incomplete")</td>
+	</tr>
+</table>
+<a asp-action="Index" asp-controller="Tasks">Back</a>

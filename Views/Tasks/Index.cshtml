@@ -1,0 +1,61 @@
+﻿@model IEnumerable<TaskTracker.Models.TaskItem>
+
+<h1>List Of Tasks</h1>
+<form asp-action="Index" method="get">
+    <div class="d-flex gap-2 align-items-center mb-3">
+        <input type="text" name="searchText" value="@Context.Request.Query["SearchText"]" placeholder="Search By Title . . ." class="form-control" />
+        
+        <select name="CategoryId" asp-items="ViewBag.CategoryList" class="form-control">
+            <option value="">-- Select Category --</option>
+        </select>
+        <select name="Status" class="form-control">
+            <option value="">All Status</option>
+            <option value="true">Completed</option>
+            <option value="false">InComplete</option>
+        </select>
+        <select name="sortBy" class="form-control">
+            <option value="">Sort By</option>
+            <option value="Id">Id</option>
+            <option value="Title">Title</option>
+            <option value="DueDate">DueDate</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Search</button>
+        <a asp-action="Index" class="btn btn-secondary">Reset</a>
+    </div>
+</form>
+<div>
+    <a asp-action="Create">Add Task</a>
+</div>
+<table border="1" cellpadding="8">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Due Date</th>
+            <th>Priority</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+<tbody>
+@foreach (var item in Model)
+{
+    <tr>
+        <td>@item.Id</td>
+        <td>@item.Title</td>
+        <td>@item.Category?.Name</td>
+        <td>
+            @(item.IsCompleted ? "Completed" : "Incomplete")
+        </td>
+        <td>@item.DueDate</td>
+        <td>@item.Priority</td>
+        <td>
+            <a asp-action="Details" asp-route-id="@item.Id">Details</a>
+            <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+            <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+        </td>
+    </tr>
+}
+    </tbody>
+</table>

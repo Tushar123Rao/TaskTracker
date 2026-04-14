@@ -1,0 +1,71 @@
+﻿@model TaskTracker.Models.TaskItem
+
+<h1>Edit Task</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <table border="1" cellpadding="10" cellspacing="0" style="border-collapse: collapse; width: 100%; max-width: 700px;">
+        <tr>
+            <td><label asp-for="Title"></label></td>
+            <td>
+                <input asp-for="Title" style="width: 100%;" />
+                <span asp-validation-for="Title" style="color: red;"></span>
+            </td>
+        </tr>
+
+        <tr>
+            <td><label asp-for="Description"></label></td>
+            <td>
+                <input asp-for="Description" style="width: 100%;" />
+                <span asp-validation-for="Description" style="color: red;"></span>
+            </td>
+        </tr>
+
+        <tr>
+            <td><label asp-for="DueDate"></label></td>
+            <td>
+                <input asp-for="DueDate" type="date" style="width: 100%;" />
+                <span asp-validation-for="DueDate" style="color: red;"></span>
+            </td>
+        </tr>
+
+        <tr>
+            <td><label asp-for="IsCompleted"></label></td>
+            <td>
+                <input asp-for="IsCompleted" />
+                <span asp-validation-for="IsCompleted" style="color: red;"></span>
+            </td>
+        </tr>
+
+        <tr>
+            <td><label asp-for="CategoryId"></label></td>
+            <td>
+                <select asp-for="CategoryId" asp-items="ViewBag.CategoryList" style="width: 100%;">
+                    <option value="">-- Select Category --</option>
+                </select>
+                <span asp-validation-for="CategoryId" style="color: red;"></span>
+            </td>
+        </tr>
+        <tr>
+            <td><label asp-for="Priority"></label></td>
+            <td>
+                <select asp-for="Priority" style="width: 100%;">
+                    <option value="">-- Select Priority --</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+                <span asp-validation-for="Priority" style="color: red;"></span>
+            </td>
+        </tr>
+
+        <tr>
+            <td></td>
+            <td>
+                <button type="submit">Save Changes</button>
+                <a asp-action="Index">Cancel</a>
+            </td>
+        </tr>
+    </table>
+</form>
